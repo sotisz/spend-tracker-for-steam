@@ -1,6 +1,6 @@
 # 크롬 웹스토어 등록 자료 (v0.8.0)
 
-개발자 대시보드의 각 탭에 그대로 붙여 넣을 내용입니다. `YOUR_EMAIL@example.com` 은 본인 이메일로 바꾸세요.
+개발자 대시보드의 각 탭에 그대로 붙여 넣을 내용입니다.
 
 ---
 
@@ -12,7 +12,6 @@
 | 구글 계정 2단계 인증 | 켜 두기 (스토어에 올릴 때 요구될 수 있음) |
 | 개인정보처리방침 공개 주소 | 아래 "개인정보처리방침 올리기" 참고 → `https://sotisz.github.io/spend-tracker-for-steam/privacy.html` |
 | 업로드 파일 | `python3 build.py` → `dist/spend-tracker-0.8.0.zip` |
-| 이메일 바꾸기 | `docs/privacy.html` 의 `YOUR_EMAIL@example.com` 2곳 |
 
 ### 개인정보처리방침 올리기 (GitHub Pages, 무료)
 1. GitHub에 **공개(Public)** 저장소 `sotisz/spend-tracker-for-steam` 만들기 (무료 계정은 공개 저장소에서만 Pages 사용 가능)
