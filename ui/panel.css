@@ -1,0 +1,235 @@
+#sst-launch {
+  position: fixed;
+  right: 24px;
+  bottom: 24px;
+  z-index: 99998;
+  padding: 10px 18px;
+  border: 0;
+  border-radius: 6px;
+  background: #66c0f4;
+  color: #0e1a26;
+  font: 600 14px/1.2 "Motiva Sans", Arial, sans-serif;
+  cursor: pointer;
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.4);
+}
+#sst-launch:disabled { opacity: 0.6; cursor: progress; }
+
+#sst-panel {
+  position: fixed;
+  top: 5vh;
+  right: 24px;
+  z-index: 99999;
+  width: min(760px, calc(100vw - 48px));
+  max-height: 90vh;
+  display: flex;
+  flex-direction: column;
+  background: #1b2838;
+  color: #c7d5e0;
+  border: 1px solid #3d4f63;
+  border-radius: 8px;
+  box-shadow: 0 10px 40px rgba(0, 0, 0, 0.6);
+  font: 14px/1.5 "Motiva Sans", Arial, sans-serif;
+}
+#sst-panel .sst-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 12px 16px;
+  border-bottom: 1px solid #3d4f63;
+  color: #fff;
+}
+#sst-panel .sst-close {
+  background: none;
+  border: 0;
+  color: #c7d5e0;
+  font-size: 22px;
+  cursor: pointer;
+}
+#sst-panel .sst-body { padding: 16px; overflow: auto; }
+#sst-panel .sst-status { margin: 8px 0; }
+#sst-panel .sst-sub { color: #8f98a0; font-size: 12px; margin: 6px 0 12px; }
+
+#sst-panel .sst-cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+  gap: 10px;
+}
+#sst-panel .sst-card { background: #2a3f5a; border-radius: 6px; padding: 10px 12px; }
+#sst-panel .sst-card-t { font-size: 12px; color: #8f98a0; }
+#sst-panel .sst-card-v { font-size: 20px; font-weight: 700; color: #fff; margin: 2px 0; font-variant-numeric: tabular-nums; }
+#sst-panel .sst-card-h { font-size: 11px; color: #8f98a0; }
+
+#sst-panel .sst-tabs { display: flex; gap: 4px; margin: 8px 0 10px; border-bottom: 1px solid #3d4f63; }
+#sst-panel .sst-tabs button {
+  background: none;
+  border: 0;
+  border-bottom: 2px solid transparent;
+  color: #8f98a0;
+  padding: 8px 12px;
+  cursor: pointer;
+  font: inherit;
+}
+#sst-panel .sst-tabs button[aria-selected="true"] { color: #fff; border-bottom-color: #66c0f4; }
+
+#sst-panel .sst-table { width: 100%; border-collapse: collapse; font-size: 13px; }
+#sst-panel .sst-table th,
+#sst-panel .sst-table td { padding: 6px 8px; border-bottom: 1px solid #2a3f5a; text-align: right; }
+#sst-panel .sst-table th:first-child,
+#sst-panel .sst-table td:first-child { text-align: left; }
+#sst-panel .sst-table td { font-variant-numeric: tabular-nums; }
+#sst-panel .sst-table th { color: #8f98a0; font-weight: 600; position: sticky; top: 0; background: #1b2838; }
+
+#sst-panel .sst-search {
+  width: 100%;
+  box-sizing: border-box;
+  padding: 8px 10px;
+  background: #0e1a26;
+  border: 1px solid #3d4f63;
+  border-radius: 4px;
+  color: #fff;
+  font: inherit;
+}
+#sst-panel .sst-notes { margin-top: 12px; font-size: 12px; color: #8f98a0; }
+#sst-panel .sst-foot { margin-top: 14px; text-align: right; }
+#sst-panel .sst-foot button {
+  background: #2a3f5a;
+  color: #fff;
+  border: 1px solid #3d4f63;
+  border-radius: 4px;
+  padding: 6px 12px;
+  cursor: pointer;
+  font: inherit;
+}
+
+/* ---------- v0.2: 선물 토글 ---------- */
+#sst-panel .sst-bar-top { display: flex; justify-content: space-between; align-items: center; gap: 12px; margin-bottom: 8px; }
+#sst-panel .sst-bar-top .sst-sub { margin: 0; }
+#sst-panel .sst-toggle { display: inline-flex; align-items: center; gap: 8px; cursor: pointer; user-select: none; color: #c7d5e0; font-size: 13px; }
+#sst-panel .sst-toggle input { position: absolute; opacity: 0; width: 1px; height: 1px; }
+#sst-panel .sst-switch { position: relative; width: 34px; height: 18px; border-radius: 9px; background: #3d4f63; transition: background 0.15s; }
+#sst-panel .sst-switch::after { content: ""; position: absolute; top: 2px; left: 2px; width: 14px; height: 14px; border-radius: 50%; background: #c7d5e0; transition: transform 0.15s; }
+#sst-panel .sst-toggle input:checked + .sst-switch { background: #4a9fd8; }
+#sst-panel .sst-toggle input:checked + .sst-switch::after { transform: translateX(16px); background: #fff; }
+#sst-panel .sst-toggle input:focus-visible + .sst-switch { outline: 2px solid #66c0f4; outline-offset: 2px; }
+
+/* ---------- v0.2: 차트 ---------- */
+#sst-panel .sst-chartwrap { position: relative; margin: 4px 0 14px; }
+#sst-panel .sst-chart { width: 100%; height: auto; display: block; }
+#sst-panel .sst-chart .sst-grid { stroke: #2a3f5a; stroke-width: 1; }
+#sst-panel .sst-chart .sst-axis { stroke: #3d4f63; stroke-width: 1; }
+#sst-panel .sst-chart .sst-tick { fill: #8f98a0; font-size: 11px; }
+#sst-panel .sst-chart .sst-val { fill: #c7d5e0; font-size: 11px; font-variant-numeric: tabular-nums; }
+#sst-panel .sst-chart .sst-bar { cursor: default; outline: none; }
+#sst-panel .sst-chart .sst-bar.is-hover path { filter: brightness(1.2); }
+#sst-panel .sst-tip {
+  position: absolute;
+  transform: translate(-50%, calc(-100% - 10px));
+  background: #0e1a26;
+  border: 1px solid #3d4f63;
+  border-radius: 4px;
+  padding: 6px 8px;
+  font-size: 12px;
+  color: #c7d5e0;
+  white-space: nowrap;
+  pointer-events: none;
+}
+#sst-panel .sst-tip strong { color: #fff; }
+
+/* ---------- v0.3: 통화 선택 ---------- */
+#sst-panel .sst-controls { display: flex; align-items: center; gap: 14px; }
+#sst-panel .sst-currency { display: inline-flex; align-items: center; gap: 6px; font-size: 13px; color: #c7d5e0; }
+#sst-panel .sst-currency select {
+  background: #0e1a26;
+  color: #fff;
+  border: 1px solid #3d4f63;
+  border-radius: 4px;
+  padding: 3px 6px;
+  font: inherit;
+}
+
+/* ---------- v0.4: 펼치는 표 ---------- */
+#sst-panel .sst-chart .sst-bar[role="button"] { cursor: pointer; }
+#sst-panel .sst-expandable .sst-row { cursor: pointer; }
+#sst-panel .sst-expandable .sst-row:hover td { background: #22344a; }
+#sst-panel .sst-expandable .sst-row.is-open td { background: #22344a; border-bottom-color: transparent; }
+#sst-panel .sst-expand {
+  all: unset;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  cursor: pointer;
+  color: #fff;
+}
+#sst-panel .sst-expand:focus-visible { outline: 2px solid #66c0f4; outline-offset: 2px; border-radius: 2px; }
+#sst-panel .sst-caret { display: inline-block; width: 10px; color: #8f98a0; transition: transform 0.15s; }
+#sst-panel .sst-expand[aria-expanded="true"] .sst-caret { transform: rotate(90deg); color: #66c0f4; }
+#sst-panel .sst-detail > td { padding: 0 8px 10px 26px; background: #22344a; text-align: left; }
+#sst-panel .sst-detail-box .sst-sub { margin: 0 0 4px; }
+#sst-panel .sst-subtable { width: 100%; border-collapse: collapse; font-size: 12px; }
+#sst-panel .sst-subtable td { padding: 4px 6px; border-bottom: 1px solid #2a3f5a; text-align: left; }
+#sst-panel .sst-subtable tr:last-child td { border-bottom: 0; }
+#sst-panel .sst-subtable .sst-d-date { width: 92px; color: #8f98a0; font-variant-numeric: tabular-nums; white-space: nowrap; }
+#sst-panel .sst-subtable .sst-d-amt { text-align: right; width: 110px; font-variant-numeric: tabular-nums; white-space: nowrap; }
+#sst-panel .sst-subtable tr.is-refund td { color: #8f98a0; }
+#sst-panel .sst-badge {
+  display: inline-block;
+  margin-left: 6px;
+  padding: 0 6px;
+  border-radius: 3px;
+  background: #3d4f63;
+  color: #c7d5e0;
+  font-size: 11px;
+  line-height: 18px;
+  vertical-align: 1px;
+}
+#sst-panel .sst-badge.is-refund { background: transparent; border: 1px solid #3d4f63; color: #8f98a0; }
+
+/* ---------- v0.5: 게임별 정렬 ---------- */
+#sst-panel .sst-tools { display: flex; gap: 10px; align-items: center; }
+#sst-panel .sst-tools .sst-search { flex: 1; }
+#sst-panel .sst-sort { display: inline-flex; align-items: center; gap: 6px; font-size: 13px; color: #c7d5e0; white-space: nowrap; }
+#sst-panel .sst-sort select {
+  background: #0e1a26;
+  color: #fff;
+  border: 1px solid #3d4f63;
+  border-radius: 4px;
+  padding: 7px 8px;
+  font: inherit;
+}
+
+/* ---------- v0.7: 진행 화면, 저장 정보 지우기 ---------- */
+#sst-panel .sst-steps { list-style: none; margin: 4px 0 14px; padding: 0; display: grid; gap: 8px; }
+#sst-panel .sst-step { display: flex; align-items: center; gap: 10px; color: #8f98a0; }
+#sst-panel .sst-step-n {
+  width: 22px; height: 22px; border-radius: 50%; display: inline-grid; place-items: center;
+  border: 1px solid #3d4f63; font-size: 12px; font-variant-numeric: tabular-nums;
+}
+#sst-panel .sst-step[data-state="active"] { color: #fff; }
+#sst-panel .sst-step[data-state="active"] .sst-step-n { border-color: #4a9fd8; color: #fff; }
+#sst-panel .sst-step[data-state="done"] .sst-step-n { background: #4a9fd8; border-color: #4a9fd8; color: #0e1a26; }
+#sst-panel .sst-progress { position: relative; height: 6px; border-radius: 3px; background: #2a3f5a; overflow: hidden; }
+#sst-panel .sst-progress-fill { height: 100%; width: 0; background: #4a9fd8; border-radius: 3px; transition: width 0.2s; }
+#sst-panel .sst-progress.is-indeterminate .sst-progress-fill { width: 30%; animation: sst-slide 1.2s ease-in-out infinite; }
+@keyframes sst-slide { from { transform: translateX(-100%); } to { transform: translateX(340%); } }
+@media (prefers-reduced-motion: reduce) {
+  #sst-panel .sst-progress.is-indeterminate .sst-progress-fill { animation: none; width: 100%; opacity: 0.4; }
+}
+#sst-panel .sst-foot { display: flex; justify-content: flex-end; gap: 8px; }
+#sst-panel .sst-foot .sst-clear { background: transparent; color: #8f98a0; margin-right: auto; }
+#sst-panel .sst-foot .sst-clear.is-armed { color: #fff; border-color: #c15757; }
+#sst-panel .sst-foot button:disabled { opacity: 0.6; cursor: default; }
+
+/* ---------- v0.8: 공유 이미지 ---------- */
+#sst-panel .sst-body { position: relative; }
+#sst-panel .sst-foot .sst-primary { background: #4a9fd8; border-color: #4a9fd8; color: #0e1a26; font-weight: 600; }
+#sst-panel .sst-share {
+  position: absolute;
+  inset: 0;
+  padding: 16px;
+  background: #1b2838;
+  overflow: auto;
+  z-index: 2;
+}
+#sst-panel .sst-share-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px; color: #fff; }
+#sst-panel .sst-share-canvas { width: 100%; height: auto; display: block; border-radius: 6px; border: 1px solid #3d4f63; }
+#sst-panel .sst-share-msg { min-height: 18px; color: #c7d5e0; }

@@ -1,0 +1,11 @@
+{
+  "extName": {
+    "message": "Spend Tracker for Steam"
+  },
+  "extShortName": {
+    "message": "Spend Tracker"
+  },
+  "extDescription": {
+    "message": "스팀 구매 내역을 연도별·게임별로 정리해 보여 주는 비공식 도구입니다. Valve와 관계없습니다."
+  }
+}

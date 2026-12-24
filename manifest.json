@@ -1,0 +1,47 @@
+{
+  "manifest_version": 3,
+  "name": "__MSG_extName__",
+  "short_name": "__MSG_extShortName__",
+  "version": "0.8.0",
+  "description": "__MSG_extDescription__",
+  "permissions": [
+    "storage"
+  ],
+  "host_permissions": [
+    "https://help.steampowered.com/*"
+  ],
+  "background": {
+    "service_worker": "background.js"
+  },
+  "content_scripts": [
+    {
+      "matches": [
+        "https://store.steampowered.com/account/history*"
+      ],
+      "js": [
+        "content/storage.js",
+        "content/i18n.js",
+        "content/net.js",
+        "content/loader.js",
+        "content/parser.js",
+        "content/receipts.js",
+        "content/appinfo.js",
+        "content/classifier.js",
+        "ui/chart.js",
+        "ui/share.js",
+        "ui/panel.js"
+      ],
+      "css": [
+        "ui/panel.css"
+      ],
+      "run_at": "document_idle"
+    }
+  ],
+  "icons": {
+    "16": "icons/icon16.png",
+    "32": "icons/icon32.png",
+    "48": "icons/icon48.png",
+    "128": "icons/icon128.png"
+  },
+  "default_locale": "en"
+}

@@ -1,0 +1,11 @@
+{
+  "extName": {
+    "message": "Spend Tracker for Steam"
+  },
+  "extShortName": {
+    "message": "Spend Tracker"
+  },
+  "extDescription": {
+    "message": "See your Steam purchase history totalled by year and by game. Unofficial; not affiliated with Valve."
+  }
+}
